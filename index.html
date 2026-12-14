@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan your automation with AI · CANS 2027 take-home</title>
+<meta name="description" content="A copy-and-paste prompt that sorts your work week with the SMART test and suggests Access, Actions and Authority limits. Works in any AI chatbot.">
+<style>
+  :root {
+    --bg: #090D16; --panel: #0E1B36; --navy: #162646; --blue: #385FAF; --mid: #739BCF; --light: #9DC0F0;
+    --amber: #C4863B; --text: #E8EEF8; --text2: #C7D2E6; --muted: #8FA6C9; --caption: #6F88B0;
+    --hair: rgba(157,192,240,0.22);
+    --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: Consolas, "SF Mono", Menlo, "Roboto Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 var(--sans);
+    background-image: radial-gradient(ellipse 90% 50% at 50% 0%, rgba(56,95,175,0.22), transparent 70%);
+    background-repeat: no-repeat;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--light); font-weight: 600; }
+  h1 { font-size: clamp(32px, 7vw, 46px); line-height: 1.12; margin: 10px 0 16px; font-weight: 600; letter-spacing: -0.01em; }
+  h2 { font-size: 22px; margin: 0 0 14px; font-weight: 600; }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 19px; color: var(--text2); }
+  .lead b { color: var(--text); font-weight: 600; }
+  section { margin-top: 40px; }
+  .card {
+    border: 1px solid var(--hair); border-radius: 18px; padding: 22px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)), var(--panel);
+  }
+  .btn {
+    appearance: none; border: 0; border-radius: 999px; cursor: pointer; font: 600 16px/1 var(--sans);
+    padding: 14px 22px; background: var(--light); color: #0B1426; display: inline-flex; align-items: center; gap: 10px;
+    min-height: 48px; transition: background .15s, transform .05s;
+  }
+  .btn:hover { background: #B6D1F5; }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 3px solid var(--mid); outline-offset: 3px; }
+  .btn.done { background: #BFE3C9; }
+  .btn svg { width: 18px; height: 18px; }
+  .cta { margin-top: 22px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .cta .note { color: var(--muted); font-size: 15px; }
+
+  .warn { border-color: rgba(196,134,59,0.55); }
+  .warn .eyebrow { color: var(--amber); margin-bottom: 8px; }
+  .warn p:last-child { margin: 0; }
+
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 16px 48px; color: var(--text2); }
+  ol.steps li:last-child { padding-bottom: 0; }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 0; top: -1px; width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid rgba(157,192,240,0.45); color: var(--light); font-weight: 600; font-size: 15px;
+    display: grid; place-items: center;
+  }
+  ol.steps b { color: var(--text); font-weight: 600; }
+
+  .prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .prompt-head h2 { margin: 0; }
+  pre#prompt {
+    margin: 0; padding: 18px; border-radius: 12px; background: rgba(9,13,22,0.7); border: 1px solid var(--hair);
+    font: 14.5px/1.6 var(--mono); color: var(--text2); white-space: pre-wrap; word-wrap: break-word;
+  }
+
+  .smart { display: grid; gap: 10px; }
+  .row { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; padding: 14px 16px; border: 1px solid var(--hair); border-radius: 14px; background: rgba(255,255,255,0.03); }
+  .letter { font-size: 34px; line-height: 1; font-weight: 600; color: var(--light); text-align: center; padding-top: 2px; }
+  .word { font-weight: 600; }
+  .bar { color: var(--text2); font-size: 16px; }
+  .gauge { height: 8px; border-radius: 999px; background: rgba(157,192,240,0.1); margin-top: 10px; overflow: hidden; }
+  .gauge i { display: block; height: 100%; width: 30%; border-radius: 999px; background: linear-gradient(90deg, rgba(157,192,240,0.4), var(--light)); }
+  .aaa .row { grid-template-columns: 1fr; }
+  .rule { margin-top: 14px; color: var(--text2); }
+  .rule b { color: var(--light); font-weight: 600; }
+
+  .you { border-color: rgba(157,192,240,0.5); }
+  .you p { font-size: 18px; color: var(--text2); }
+  .you p b { color: var(--text); font-weight: 600; }
+  .you p:last-child { margin: 0; }
+
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--hair); color: var(--caption); font-size: 14px; }
+  footer p { margin: 0 0 6px; }
+  footer em { color: var(--muted); font-style: normal; }
+
+  @media (max-width: 480px) {
+    main { padding-top: 32px; }
+    .card { padding: 18px; }
+    pre#prompt { padding: 14px; font-size: 13.5px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    .btn, .cta { display: none; }
+    .card, .row, pre#prompt { background: none; border-color: #999; color: #000; }
+    .lead, .bar, ol.steps li, .rule, .you p { color: #000; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">CANS 2027 · Take-home</div>
+    <h1>Plan your automation with AI</h1>
+    <p class="lead">Paste this prompt into any AI chatbot, describe your week, and it sorts your tasks with the <b>SMART</b> test, then suggests <b>Access, Actions and Authority</b> limits for the ones worth handing off. <b>It drafts; you decide.</b></p>
+    <div class="cta">
+      <button class="btn" data-copy type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy the prompt</span></button>
+      <span class="note">Works in ChatGPT, Claude, Gemini, Copilot or your institution's approved tool.</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="card warn">
+      <div class="eyebrow">Before you start</div>
+      <p><b>No patient identifiers.</b> Describe tasks, not patients: no names, dates of birth or record numbers.</p>
+      <p>The prompt can also look through your email and calendar for tasks you forgot. <b>Only say yes if your institution has approved the AI tool for that.</b></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How to use it</h2>
+    <ol class="steps">
+      <li><b>Copy the prompt</b> and paste it into a new chat.</li>
+      <li><b>Replace the last line with your week</b>, task by task: what you do, how often, and how you'd know it was done right.</li>
+      <li><b>Fix its task list</b> when it asks, then read the sort. Disagree where it's wrong. You know your work; you're the check.</li>
+      <li><b>Pick one "AI does it" task and try it</b>, with the limits it suggested.</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="card">
+      <div class="prompt-head">
+        <h2>The prompt</h2>
+        <button class="btn" data-copy type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button>
+      </div>
+<!-- PROMPT:START (generated by sync-prompt.py from sort-my-day-prompt.md; edit that file, not this block) -->
+<pre id="prompt">I want to find which parts of my work to hand to AI. Below I describe a typical week. Sort every task with the SMART test, and for each task that passes, suggest how much Access, Actions and Authority an AI tool should get. You draft; I make the final call.
+
+PRIVACY
+Don't ask for or repeat patient names, dates of birth, record numbers or any other identifiers. If my description contains any, stop and tell me before doing anything else.
+
+1. LIST
+Turn my description into a numbered list of separate tasks, one action each. Split bundled tasks. Show me the list and wait for my corrections before scoring.
+
+2. SCORE
+For each task, answer each question yes, no or unknown:
+- S, Specific: Could I write down in one or two sentences exactly what "done" looks like?
+- M, Measurable: Can I, or an automatic check, tell whether one result is right within minutes, using information that already exists, rather than an outcome that only shows up later?
+- A, Accessible: Is everything needed to do it available as text, files or a system an AI tool can connect to? Not in my head, a hallway conversation or a physical exam.
+- R, Repeated: Does it come up at least weekly? If it comes up less often, mark it unknown and ask me whether it's worth setting up an automated task for it anyway.
+- T, Testable: Could I track over weeks whether the AI's results hold up (errors caught, rework, complaints)?
+For every yes or no, quote the words from my description that support it. If nothing I wrote supports an answer, mark it unknown and add a question for me. Never guess.
+
+3. SORT
+- AI does it: five yeses.
+- Human required: any no. Name the missing letters and give a one-line reason.
+- Ask me first: any unknown, and no no's. A no outranks an unknown.
+
+4. LIMIT (only for "AI does it" tasks)
+Propose the least each one needs:
+- Access: what it needs to read, and nothing more.
+- Actions: what it may do (draft, send to whom, book what).
+- Authority: what it may finish without me, and what it must hand to me or my staff.
+Flag any task whose minimum still includes patient records or sending outside the practice. Those need tools my institution has approved.
+
+OUTPUT
+One table: Task | S | M | A | R | T | Column | Why (one line). Then one short Access / Actions / Authority card per "AI does it" task. Then my numbered questions. No preamble or closing summary.
+
+OPTIONAL: EMAIL AND CALENDAR
+If you can read my email and calendar and I've said yes here: [yes / no]. Look through the last two weeks for recurring tasks I left out. Add them under "Found in your email," scored the same way. Only connect these if your institution has approved this AI tool for them.
+
+MY WEEK
+[Describe a typical week, task by task, with no patient identifiers.]</pre>
+<!-- PROMPT:END -->
+    </div>
+  </section>
+
+  <section>
+    <h2>Is the task SMART?</h2>
+    <div class="smart">
+      <div class="row"><div class="letter">S</div><div><div class="word">Specific</div><div class="bar">You can say in a sentence or two what "done" looks like.</div></div></div>
+      <div class="row"><div class="letter">M</div><div><div class="word">Measurable</div><div class="bar">You, or an automatic check, can tell if one result is right within minutes, without waiting to see how things turn out.</div></div></div>
+      <div class="row"><div class="letter">A</div><div><div class="word">Accessible</div><div class="bar">Everything it needs is in text, files or a system it can connect to. Not in your head or the exam room.</div></div></div>
+      <div class="row"><div class="letter">R</div><div><div class="word">Repeated</div><div class="bar">It comes up at least weekly, or you decide it's worth setting up anyway.</div></div></div>
+      <div class="row"><div class="letter">T</div><div><div class="word">Testable</div><div class="bar">You can track over weeks whether the results hold up.</div></div></div>
+    </div>
+    <p class="rule">All five: hand it off. <b>A letter missing: that part is yours.</b></p>
+  </section>
+
+  <section>
+    <h2>How much to hand over</h2>
+    <div class="smart aaa">
+      <div class="row"><div><div class="word">Access</div><div class="bar">What it can reach. Only what the task needs to read.</div><div class="gauge"><i></i></div></div></div>
+      <div class="row"><div><div class="word">Actions</div><div class="bar">What it can do. Draft, send to whom, book what. Nothing more.</div><div class="gauge"><i style="width:22%"></i></div></div></div>
+      <div class="row"><div><div class="word">Authority</div><div class="bar">What it decides alone. What it finishes without you, and what it hands back.</div><div class="gauge"><i style="width:18%"></i></div></div></div>
+    </div>
+    <p class="rule">Set the limits in the tool's settings, not just the prompt. <b>A prompt is a request. A setting is a rule.</b> Give it enough, and no more.</p>
+  </section>
+
+  <section>
+    <div class="card you">
+      <div class="eyebrow" style="margin-bottom:8px">Where you fit</div>
+      <p>The prompt is specific, it checks its own answers against what you wrote, and it works from what you give it. You can rerun it whenever your work changes.</p>
+      <p><b>The T is you.</b> Try one task it surfaces, and watch over a few weeks whether it holds up. That's the part no prompt can do for you.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>From the talk <em>"AI: What Is It? Is It Going to Replace Us, Kill Us or Both?"</em></p>
+    <p>Charles Pearlman, BS, MS · CANS 2027, Santa Barbara</p>
+    <p>Product names are examples, not endorsements. Use whatever tool your institution approves.</p>
+  </footer>
+</main>
+<script>
+  (function () {
+    var pre = document.getElementById("prompt");
+    function fallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); return ok;
+    }
+    document.querySelectorAll("[data-copy]").forEach(function (btn) {
+      var label = btn.querySelector("span"), orig = label.textContent;
+      btn.addEventListener("click", function () {
+        var text = pre.textContent;
+        var done = function (ok) {
+          label.textContent = ok ? "Copied" : "Select the text below to copy";
+          btn.classList.toggle("done", ok);
+          if (!ok) { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+          setTimeout(function () { label.textContent = orig; btn.classList.remove("done"); }, 2200);
+        };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback(text)); });
+        else done(fallback(text));
+      });
+    });
+  })();
+</script>
+</body>
+</html>
